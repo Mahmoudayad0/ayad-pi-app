@@ -237,7 +237,7 @@ async function connectPi(){
  try{
   await initPi();piLoginHint.textContent='Pi: انتظار تصريح Sandbox...';
   const auth=await Promise.race([
-   Pi.authenticate(['username','payments'],onIncompletePayment),
+   Pi.authenticate(['username'],onIncompletePayment),
    new Promise((_,reject)=>setTimeout(()=>reject(new Error('PI_AUTH_TIMEOUT')),30000))
   ]);
   if(attempt!==piAuthAttempt)return false;
