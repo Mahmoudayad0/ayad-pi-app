@@ -232,7 +232,7 @@ async function connectPi(){
  if(!window.Pi){toast('افتح التطبيق من Pi Browser لدخول Pi');return false}
  const attempt=++piAuthAttempt;piAuthInFlight=true;setPiUi();
  try{
-  Pi.init({version:'2.0',sandbox:true});
+  Pi.init({version:'2.0',sandbox:location.hostname==='sandbox.minepi.com'});
   const auth=await Promise.race([
    Pi.authenticate(['username'],onIncompletePayment),
    new Promise((_,reject)=>setTimeout(()=>reject(new Error('PI_AUTH_TIMEOUT')),30000))
