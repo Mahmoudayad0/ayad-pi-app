@@ -223,7 +223,7 @@ function resetAll(){if(!confirm('حذف كل المنتجات والعملاء �
 
 const PI_SESSION_KEY='ayad-pi-session-v1';let piAuthInFlight=false,piAuthAttempt=0,piLoginCooldownUntil=0,piAccessToken=null,piPaymentInFlight=false;
 let piInitPromise=null;
-async function initPi(){if(!window.Pi)throw new Error('PI_SDK_MISSING');if(!piInitPromise)piInitPromise=Promise.resolve(Pi.init({version:'2.0',sandbox:true}));await piInitPromise}
+async function initPi(){if(!window.Pi)throw new Error('PI_SDK_MISSING');if(!piInitPromise)piInitPromise=Promise.resolve(Pi.init({version:'2.0',sandbox:location.hostname==='sandbox.minepi.com'}));await piInitPromise}
 function setPiUi(){const logged=!!piUser;piState.textContent=logged?t('connected')+': '+piUser.username:t('notConnected');piLoginBtn.disabled=piAuthInFlight||logged;piLoginBtn.textContent=piAuthInFlight?t('loggingIn'):logged?t('loggedIn'):t('piLogin');piLogoutBtn.classList.toggle('hidden',!logged);piPayBtn.classList.toggle('hidden',!(logged&&piAccessToken));piPayBtn.disabled=piPaymentInFlight;piLoginHint.textContent=logged?t('sessionHint'):t('loginOnce')}
 function restorePiSession(){try{const s=JSON.parse(sessionStorage.getItem(PI_SESSION_KEY));if(s&&typeof s.username==='string'&&Number(s.expiresAt)>Date.now()){piUser={username:cleanText(s.username,80)};setPiUi();return true}}catch{}sessionStorage.removeItem(PI_SESSION_KEY);piUser=null;setPiUi();return false}
 function logoutPi(){piAuthAttempt++;piAuthInFlight=false;piAccessToken=null;piUser=null;sessionStorage.removeItem(PI_SESSION_KEY);setPiUi();toast('تم الخروج من جلسة Pi المحلية')}
