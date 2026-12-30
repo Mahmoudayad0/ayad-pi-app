@@ -222,10 +222,10 @@ function importData(e){const f=e.target.files[0];if(!f)return;if(f.size>5*1024*1
 function seedDemo(){if(db.products.length&&!confirm('إضافة بيانات تجريبية فوق بياناتك الحالية؟'))return;const p1={id:id(),name:'Anker R50i earbuds',price:649,cost:520,stock:12,category:'Electronics',note:''};const p2={id:id(),name:'Anti-theft bag',price:299,cost:223,stock:4,category:'Accessories',note:''};const c={id:id(),name:'Demo customer',phone:'01000000000',address:'Alexandria',note:''};db.products.push(p1,p2);db.customers.push(c);db.orders.push({id:id(),number:String(1001+db.orders.length),customerId:c.id,productId:p1.id,productName:p1.name,price:p1.price,cost:p1.cost,qty:1,discount:0,payment:'cash',status:'pending',note:'Demo order',createdAt:Date.now()});save();toast('تمت إضافة بيانات تجريبية')}
 function resetAll(){if(!confirm('حذف كل المنتجات والعملاء والطلبات؟'))return;db={products:[],customers:[],orders:[]};save();toast('تم حذف كل البيانات')}
 
-const PI_SESSION_KEY='ayad-pi-session-v1';let piAuthInFlight=false,piAuthAttempt=0,piLoginCooldownUntil=0,piAccessToken=null,piPaymentInFlight=false;
+const PI_SESSION_KEY='ayad-pi-session-v1';let piAuthInFlight=false,piAuthAttempt=0,piLoginCooldownUntil=0,piAccessToken=null,piPaymentInFlight=false,piLastError="";
 let piInitPromise=null;
 async function initPi(){if(!window.Pi)throw new Error('PI_SDK_MISSING');if(window.__piInitialized)return;if(!piInitPromise)piInitPromise=Promise.resolve(Pi.init({version:'2.0',sandbox:window.__piSandbox===true}));await piInitPromise;window.__piInitialized=true}
-function setPiUi(){const logged=!!piUser;piState.textContent=logged?t('connected')+': '+piUser.username:t('notConnected');piLoginBtn.disabled=piAuthInFlight||logged;piLoginBtn.textContent=piAuthInFlight?t('loggingIn'):logged?t('loggedIn'):t('piLogin');piLogoutBtn.classList.toggle('hidden',!logged);piPayBtn.classList.toggle('hidden',!(logged&&piAccessToken));piPayBtn.disabled=piPaymentInFlight;piLoginHint.textContent=logged?t('sessionHint'):t('loginOnce')}
+function setPiUi(){const logged=!!piUser;piState.textContent=logged?t('connected')+': '+piUser.username:t('notConnected');piLoginBtn.disabled=piAuthInFlight||logged;piLoginBtn.textContent=piAuthInFlight?t('loggingIn'):logged?t('loggedIn'):t('piLogin');piLogoutBtn.classList.toggle('hidden',!logged);piPayBtn.classList.toggle('hidden',!(logged&&piAccessToken));piPayBtn.disabled=piPaymentInFlight;piLoginHint.textContent=piLastError||(logged?t('sessionHint'):t('loginOnce'))}
 function restorePiSession(){try{const s=JSON.parse(sessionStorage.getItem(PI_SESSION_KEY));if(s&&typeof s.username==='string'&&Number(s.expiresAt)>Date.now()){piUser={username:cleanText(s.username,80)};setPiUi();return true}}catch{}sessionStorage.removeItem(PI_SESSION_KEY);piUser=null;setPiUi();return false}
 function logoutPi(){piAuthAttempt++;piAuthInFlight=false;piAccessToken=null;piUser=null;sessionStorage.removeItem(PI_SESSION_KEY);setPiUi();toast('تم الخروج من جلسة Pi المحلية')}
 async function connectPi(){
@@ -233,7 +233,7 @@ async function connectPi(){
  if(piUser&&piAccessToken&&restorePiSession())return true;
  if(Date.now()<piLoginCooldownUntil){toast('استنى ثواني قبل محاولة دخول جديدة');return false}
  if(!window.Pi){toast('افتح التطبيق من Pi Browser لدخول Pi');return false}
- const attempt=++piAuthAttempt;piAuthInFlight=true;setPiUi();piLoginHint.textContent='Pi: بدء الدخول...';
+ piLastError='';const attempt=++piAuthAttempt;piAuthInFlight=true;setPiUi();piLoginHint.textContent='Pi: بدء الدخول...';
  try{
   await initPi();piLoginHint.textContent='Pi: انتظار تصريح Sandbox...';
   const auth=await Promise.race([
@@ -250,7 +250,7 @@ async function connectPi(){
   sessionStorage.setItem(PI_SESSION_KEY,JSON.stringify({username,expiresAt:Date.now()+30*60*1000}));
   toast('تم دخول Pi: '+username);return true;
  }catch(e){
-  if(attempt===piAuthAttempt){piAccessToken=null;piUser=null;sessionStorage.removeItem(PI_SESSION_KEY);piLoginCooldownUntil=Date.now()+10000;toast(e?.message==='PI_AUTH_TIMEOUT'?'الدخول أخد وقت طويل، المحاولة وقفت ومش هتتكرر لوحدها':'تعذر دخول Pi: '+cleanText(e?.code||e?.message||'UNKNOWN',80))}
+  if(attempt===piAuthAttempt){piAccessToken=null;piUser=null;sessionStorage.removeItem(PI_SESSION_KEY);piLoginCooldownUntil=Date.now()+10000;piLastError=e?.message==='PI_AUTH_TIMEOUT'?'Pi: انتهت مهلة الدخول':'Pi: '+cleanText(e?.code||e?.message||'UNKNOWN',120);toast(e?.message==='PI_AUTH_TIMEOUT'?'الدخول أخد وقت طويل، المحاولة وقفت ومش هتتكرر لوحدها':'تعذر دخول Pi: '+cleanText(e?.code||e?.message||'UNKNOWN',80))}
   return false;
  }finally{
   if(attempt===piAuthAttempt){piAuthInFlight=false;setPiUi()}
@@ -265,11 +265,11 @@ async function payPiTrial(){
   await initPi();
   Pi.createPayment({amount:0.01,memo:'Ayad Shop Pro Pro trial',metadata:{plan:'ayad-shop-pro-trial'}},{
    onReadyForServerApproval:async paymentId=>{try{await piServerPost('/api/payments/approve',{paymentId})}catch(e){toast('الخادم رفض اعتماد الدفع: '+cleanText(e.message,60))}},
-   onReadyForServerCompletion:async(paymentId,txid)=>{try{await piServerPost('/api/payments/complete',{paymentId,txid});toast('تم دفع Pi والتحقق منه على الخادم')}catch(e){toast('تعذر إكمال الدفع على الخادم: '+cleanText(e.message,60))}finally{piPaymentInFlight=false;setPiUi()}},
-   onCancel:()=>{piPaymentInFlight=false;setPiUi();toast('تم إلغاء دفع Pi')},
-   onError:(error)=>{piPaymentInFlight=false;setPiUi();toast('تعذر دفع Pi: '+cleanText(error?.message||'UNKNOWN',80))}
+   onReadyForServerCompletion:async(paymentId,txid)=>{try{await piServerPost('/api/payments/complete',{paymentId,txid});toast('تم دفع Pi والتحقق منه على الخادم')}catch(e){toast('تعذر إكمال الدفع على الخادم: '+cleanText(e.message,60))}finally{piPaymentInFlight=false,piLastError="";setPiUi()}},
+   onCancel:()=>{piPaymentInFlight=false,piLastError="";setPiUi();toast('تم إلغاء دفع Pi')},
+   onError:(error)=>{piPaymentInFlight=false,piLastError="";setPiUi();toast('تعذر دفع Pi: '+cleanText(error?.message||'UNKNOWN',80))}
   });
- }catch(e){piPaymentInFlight=false;setPiUi();toast('تعذر بدء دفع Pi: '+cleanText(e.message,80))}
+ }catch(e){piPaymentInFlight=false,piLastError="";setPiUi();toast('تعذر بدء دفع Pi: '+cleanText(e.message,80))}
 }
 async function payWithPi(oid){const o=db.orders.find(x=>x.id===oid);if(!o)return;toast('دفع Pi الحقيقي مقفول لحد توصيل خادم تحقق آمن للمبلغ والطلب')}
 buildNav();renderAll();restorePiSession();applyI18n();showView('home');
