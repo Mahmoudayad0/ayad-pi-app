@@ -21,5 +21,21 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/validation-key.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "ayad-shop-pro-mainnet.vercel.app"
+        }
+      ],
+      "destination": "/validation-key-mainnet.txt"
+    },
+    {
+      "source": "/validation-key.txt",
+      "destination": "/validation-key-testnet.txt"
+    }
   ]
 }
