@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://sdk.minepi.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://sdk.minepi.com https://api.minepi.com https://*.minepi.com https://*.pinet.com; frame-src 'self' https://*.minepi.com https://*.pinet.com; frame-ancestors 'self' https://*.minepi.com https://*.pinet.com; base-uri 'none'; form-action 'self'; object-src 'none'">
 <title>Ayad Shop Pro</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<script>window.__piSandbox=location.hostname==='sandbox.minepi.com'||new URLSearchParams(location.search).get('pi_sandbox')==='1';if(window.Pi)Pi.init({version:'2.0',sandbox:window.__piSandbox});</script>
 <style>
 :root{--bg:#0b1020;--panel:#151c33;--panel2:#1b2442;--text:#f8fafc;--muted:#a8b3cf;--gold:#f5b942;--gold2:#ffcf6b;--green:#22c55e;--red:#ef4444;--blue:#38bdf8;--line:#ffffff1c;--radius:20px}
 *{box-sizing:border-box}body{margin:0;overflow-x:hidden;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 100% -10%,#2a3766 0,transparent 55%),var(--bg);color:var(--text);min-height:100vh}
@@ -223,7 +224,7 @@ function resetAll(){if(!confirm('حذف كل المنتجات والعملاء �
 
 const PI_SESSION_KEY='ayad-pi-session-v1';let piAuthInFlight=false,piAuthAttempt=0,piLoginCooldownUntil=0,piAccessToken=null,piPaymentInFlight=false;
 let piInitPromise=null;
-async function initPi(){if(!window.Pi)throw new Error('PI_SDK_MISSING');if(!piInitPromise)piInitPromise=Promise.resolve(Pi.init({version:'2.0',sandbox:location.hostname==='sandbox.minepi.com'||new URLSearchParams(location.search).get('pi_sandbox')==='1'||document.referrer.includes('sandbox.minepi.com')}));await piInitPromise}
+async function initPi(){if(!window.Pi)throw new Error('PI_SDK_MISSING');if(!piInitPromise)piInitPromise=Promise.resolve(Pi.init({version:'2.0',sandbox:window.__piSandbox===true}));await piInitPromise}
 function setPiUi(){const logged=!!piUser;piState.textContent=logged?t('connected')+': '+piUser.username:t('notConnected');piLoginBtn.disabled=piAuthInFlight||logged;piLoginBtn.textContent=piAuthInFlight?t('loggingIn'):logged?t('loggedIn'):t('piLogin');piLogoutBtn.classList.toggle('hidden',!logged);piPayBtn.classList.toggle('hidden',!(logged&&piAccessToken));piPayBtn.disabled=piPaymentInFlight;piLoginHint.textContent=logged?t('sessionHint'):t('loginOnce')}
 function restorePiSession(){try{const s=JSON.parse(sessionStorage.getItem(PI_SESSION_KEY));if(s&&typeof s.username==='string'&&Number(s.expiresAt)>Date.now()){piUser={username:cleanText(s.username,80)};setPiUi();return true}}catch{}sessionStorage.removeItem(PI_SESSION_KEY);piUser=null;setPiUi();return false}
 function logoutPi(){piAuthAttempt++;piAuthInFlight=false;piAccessToken=null;piUser=null;sessionStorage.removeItem(PI_SESSION_KEY);setPiUi();toast('تم الخروج من جلسة Pi المحلية')}
