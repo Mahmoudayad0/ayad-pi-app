@@ -233,16 +233,16 @@ async function connectPi(){
  if(piUser&&piAccessToken&&restorePiSession())return true;
  if(Date.now()<piLoginCooldownUntil){toast('استنى ثواني قبل محاولة دخول جديدة');return false}
  if(!window.Pi){toast('افتح التطبيق من Pi Browser لدخول Pi');return false}
- const attempt=++piAuthAttempt;piAuthInFlight=true;setPiUi();
+ const attempt=++piAuthAttempt;piAuthInFlight=true;setPiUi();piLoginHint.textContent='Pi: بدء الدخول...';
  try{
-  await initPi();
+  await initPi();piLoginHint.textContent='Pi: انتظار تصريح Sandbox...';
   const auth=await Promise.race([
    Pi.authenticate(['username','payments'],onIncompletePayment),
    new Promise((_,reject)=>setTimeout(()=>reject(new Error('PI_AUTH_TIMEOUT')),30000))
   ]);
   if(attempt!==piAuthAttempt)return false;
   if(!auth?.accessToken)throw new Error('PI_TOKEN_MISSING');
-  const verifyResponse=await fetch('/api/verify',{method:'POST',headers:{Authorization:'Bearer '+auth.accessToken}});
+  piLoginHint.textContent='Pi: تم التصريح، جاري تحقق الخادم...';const verifyResponse=await fetch('/api/verify',{method:'POST',headers:{Authorization:'Bearer '+auth.accessToken}});
   if(!verifyResponse.ok)throw new Error('PI_SERVER_VERIFY_FAILED');
   const verified=await verifyResponse.json();
   const username=cleanText(verified?.username,80);if(!username)throw new Error('PI_USERNAME_MISSING');
