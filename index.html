@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://sdk.minepi.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://sdk.minepi.com https://api.minepi.com; base-uri 'none'; form-action 'self'; object-src 'none'">
+<title>Ayad Shop Pro | دفتر المحل الاحترافي</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+:root{--bg:#0b1020;--panel:#151c33;--panel2:#1b2442;--text:#f8fafc;--muted:#a8b3cf;--gold:#f5b942;--gold2:#ffcf6b;--green:#22c55e;--red:#ef4444;--blue:#38bdf8;--line:#ffffff1c;--radius:20px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 100% -10%,#2a3766 0,transparent 55%),var(--bg);color:var(--text);min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1180px;margin:auto;padding:18px 14px 96px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:6px 0 18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--gold),#ff7a45);display:grid;place-items:center;color:#201400;font-size:28px;font-weight:900;box-shadow:0 12px 30px #f5b94233}h1{margin:0;font-size:clamp(24px,4vw,38px)}h2{margin:0 0 14px;font-size:22px}h3{margin:0 0 8px}.sub{color:var(--muted);margin-top:3px}.pi-status{background:#ffffff10;border:1px solid var(--line);padding:10px 13px;border-radius:999px;color:var(--muted);white-space:nowrap}.pi-status b{color:var(--gold2)}
+.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,1fr)}.card{background:linear-gradient(180deg,#ffffff0d,#ffffff05);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 18px 45px #0005}.stat .label{color:var(--muted);font-size:14px}.stat .value{font-size:30px;font-weight:900;margin-top:6px}.stat .hint{color:var(--muted);font-size:13px;margin-top:4px}.gold{color:var(--gold2)}.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;scrollbar-width:none}.tab{background:#ffffff0d;color:var(--muted);border:1px solid var(--line);padding:11px 16px;border-radius:999px;white-space:nowrap;font-weight:800}.tab.active{background:var(--gold);color:#231600;border-color:transparent}.view{display:none}.view.active{display:block;animation:fade .18s ease}@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.cols{display:grid;grid-template-columns:380px 1fr;gap:14px;align-items:start}.form{display:grid;gap:10px}label{font-size:13px;color:var(--muted);font-weight:700}input,select,textarea{width:100%;background:#0d1429;color:var(--text);border:1px solid var(--line);border-radius:14px;padding:13px 14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:76px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{background:var(--gold);color:#231600;padding:13px 16px;border-radius:14px;font-weight:900}.btn:hover{background:var(--gold2)}.btn.secondary{background:#ffffff12;color:var(--text);border:1px solid var(--line)}.btn.greenb{background:var(--green);color:#04150a}.btn.danger{background:#ef444422;color:#fecaca;border:1px solid #ef444455}.btn.small{padding:8px 11px;border-radius:11px;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}.toolbar input{max-width:380px}
+.list{display:grid;gap:10px}.item{background:#0d1429;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}.item-main{min-width:0}.item-title{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{color:var(--muted);font-size:13px;margin-top:4px;line-height:1.6}.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:900;background:#ffffff14;color:var(--muted)}.badge.ok{background:#22c55e22;color:#86efac}.badge.warn{background:#f5b94222;color:#fde68a}.badge.bad{background:#ef444422;color:#fecaca}.badge.info{background:#38bdf822;color:#bae6fd}.empty{text-align:center;color:var(--muted);padding:34px 12px;border:1px dashed var(--line);border-radius:16px}
+.chart{display:flex;align-items:end;gap:10px;height:190px;padding-top:16px}.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:end}.bar{width:100%;max-width:54px;background:linear-gradient(180deg,var(--gold2),#f97316);border-radius:12px 12px 4px 4px;min-height:4px}.bar-label{color:var(--muted);font-size:12px}.bar-value{font-size:12px;font-weight:800}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:16px;z-index:20}.modal.open{display:grid}.sheet{background:#fff;color:#111827;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:22px;padding:24px}.sheet h2{color:#111827}.invoice-line{display:flex;justify-content:space-between;border-bottom:1px dashed #ddd;padding:10px 0}.toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%) translateY(80px);background:#f8fafc;color:#111827;padding:13px 18px;border-radius:999px;font-weight:900;z-index:30;transition:.25s;box-shadow:0 18px 45px #0008;max-width:92vw;text-align:center}.toast.show{transform:translateX(50%)}
+.bottom-nav{display:none}.note{color:var(--muted);line-height:1.8}.hidden{display:none!important}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}header{align-items:flex-start}.pi-status{display:none}.wrap{padding-bottom:104px}.tabs{display:none}.bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;right:0;left:0;background:#10172cf2;backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:15;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}.bottom-nav button{background:transparent;color:var(--muted);padding:8px 2px;border-radius:13px;font-size:12px;font-weight:900}.bottom-nav button.active{background:var(--gold);color:#231600}.item{align-items:flex-start;flex-direction:column}.item .actions{width:100%}}
+@media print{body{background:#fff}.wrap,.bottom-nav,.toast{display:none}.modal{position:static;display:block;background:#fff;padding:0}.sheet{box-shadow:none;max-height:none}.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><div class="logo">π</div><div><h1>Ayad Shop Pro</h1><div class="sub">مخزون • عملاء • طلبات • فواتير • تقارير • Pi</div></div></div>
+<div class="pi-status">حالة Pi: <b id="piState">غير متصل</b></div>
+</header>
+
+<nav class="tabs" id="tabs"></nav>
+
+<section class="view" data-view="home">
+<div class="grid stats">
+<div class="card stat"><div class="label">مبيعات اليوم</div><div class="value gold" id="todaySales">0</div><div class="hint" id="todayOrders">0 طلب</div></div>
+<div class="card stat"><div class="label">ربح اليوم التقديري</div><div class="value green" id="todayProfit">0</div><div class="hint">بعد تكلفة المنتجات</div></div>
+<div class="card stat"><div class="label">منتجات قربت تخلص</div><div class="value red" id="lowStock">0</div><div class="hint">5 قطع أو أقل</div></div>
+<div class="card stat"><div class="label">العملاء</div><div class="value blue" id="customerCount">0</div><div class="hint" id="pendingOrders">0 طلب معلق</div></div>
+</div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:14px">
+<div class="card"><h2>آخر الطلبات</h2><div class="list" id="recentOrders"></div></div>
+<div class="card"><h2>تنبيهات المخزون</h2><div class="list" id="stockAlerts"></div></div>
+<div class="card"><h2>Pi Network والأمان</h2><p class="note">الربط من Pi Browser فقط. التطبيق لا يطلب كلمة سر المحفظة ولا عبارة الاسترداد أبدًا. دفع Pi الحقيقي مقفول لحد ما يتوصل خادم يتحقق من المبلغ والطلب والدفع بنفسه، عشان محدش يعدّل السعر من المتصفح.</p><div class="actions"><button class="btn" id="piLoginBtn" onclick="connectPi()">دخول Pi للتجربة</button><button class="btn secondary hidden" id="piLogoutBtn" onclick="logoutPi()">خروج من جلسة Pi</button><button class="btn secondary" onclick="showView('orders')">طلب جديد</button></div><p class="note" id="piLoginHint">الدخول بيبدأ بدوسة واحدة منك بس، ومفيش إعادة محاولة تلقائية.</p></div>
+</div>
+</section>
+
+<section class="view" data-view="products">
+<div class="cols">
+<div class="card"><h2 id="productFormTitle">إضافة منتج</h2><form class="form" id="productForm">
+<input type="hidden" id="pId">
+<div><label>اسم المنتج</label><input id="pName" required placeholder="مثال: سماعة بلوتوث"></div>
+<div class="row"><div><label>سعر البيع</label><input id="pPrice" type="number" min="0" step="0.01" required></div><div><label>التكلفة</label><input id="pCost" type="number" min="0" step="0.01" value="0"></div></div>
+<div class="row"><div><label>المخزون</label><input id="pStock" type="number" min="0" step="1" value="0"></div><div><label>التصنيف</label><input id="pCategory" placeholder="إلكترونيات"></div></div>
+<div><label>ملاحظات</label><textarea id="pNote" placeholder="لون، مقاس، مورد..."></textarea></div>
+<button class="btn">حفظ المنتج</button><button type="button" class="btn secondary hidden" id="cancelProductEdit" onclick="resetProductForm()">إلغاء التعديل</button>
+</form></div>
+<div class="card"><div class="toolbar"><h2>المنتجات</h2><input id="productSearch" placeholder="ابحث بالاسم أو التصنيف" oninput="renderAll()"></div><div class="list" id="productList"></div></div>
+</div>
+</section>
+
+<section class="view" data-view="customers">
+<div class="cols">
+<div class="card"><h2 id="customerFormTitle">إضافة عميل</h2><form class="form" id="customerForm">
+<input type="hidden" id="cId">
+<div><label>الاسم</label><input id="cName" required placeholder="اسم العميل"></div>
+<div><label>رقم واتساب</label><input id="cPhone" inputmode="tel" placeholder="010xxxxxxxx"></div>
+<div><label>العنوان</label><textarea id="cAddress" placeholder="المدينة والحي والشارع"></textarea></div>
+<div><label>ملاحظات</label><textarea id="cNote" placeholder="موعد تسليم، تفضيلات..."></textarea></div>
+<button class="btn">حفظ العميل</button><button type="button" class="btn secondary hidden" id="cancelCustomerEdit" onclick="resetCustomerForm()">إلغاء التعديل</button>
+</form></div>
+<div class="card"><div class="toolbar"><h2>العملاء</h2><input id="customerSearch" placeholder="ابحث بالاسم أو الرقم" oninput="renderAll()"></div><div class="list" id="customerList"></div></div>
+</div>
+</section>
+
+<section class="view" data-view="orders">
+<div class="cols">
+<div class="card"><h2>طلب جديد</h2><form class="form" id="orderForm">
+<div><label>العميل</label><select id="oCustomer" required></select></div>
+<div><label>المنتج</label><select id="oProduct" required onchange="updateOrderPreview()"></select></div>
+<div class="row"><div><label>الكمية</label><input id="oQty" type="number" min="1" step="1" value="1" oninput="updateOrderPreview()"></div><div><label>خصم</label><input id="oDiscount" type="number" min="0" step="0.01" value="0" oninput="updateOrderPreview()"></div></div>
+<div class="row"><div><label>طريقة الدفع</label><select id="oPayment"><option value="cash">كاش عند الاستلام</option><option value="pi">Pi</option><option value="vodafone">فودافون كاش</option><option value="transfer">تحويل</option></select></div><div><label>الحالة</label><select id="oStatus"><option value="pending">معلق</option><option value="done">تم التسليم</option><option value="cancelled">ملغي</option></select></div></div>
+<div><label>ملاحظات الطلب</label><textarea id="oNote" placeholder="لون، موعد، عنوان بديل..."></textarea></div>
+<div class="card" style="padding:14px"><div class="meta">الإجمالي</div><div style="font-size:28px;font-weight:900" class="gold" id="orderPreview">0</div><div class="meta" id="orderStockHint"></div></div>
+<button class="btn">إنشاء الطلب وخصم المخزون</button>
+</form></div>
+<div class="card"><div class="toolbar"><h2>الطلبات</h2><input id="orderSearch" placeholder="ابحث برقم الطلب أو العميل أو المنتج" oninput="renderAll()"></div><div class="list" id="orderList"></div></div>
+</div>
+</section>
+
+<section class="view" data-view="reports">
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<div class="card"><h2>مبيعات آخر 7 أيام</h2><div class="chart" id="salesChart"></div></div>
+<div class="card"><h2>الأكثر مبيعًا</h2><div class="list" id="topProducts"></div></div>
+<div class="card"><h2>النسخ الاحتياطي</h2><p class="note">بياناتك محفوظة على الجهاز. صدّر نسخة قبل تغيير الهاتف أو المتصفح.</p><div class="actions"><button class="btn" onclick="exportData()">تصدير نسخة</button><label class="btn secondary" style="display:inline-block">استيراد نسخة<input type="file" accept="application/json" class="hidden" onchange="importData(event)"></label><button class="btn secondary" onclick="seedDemo()">بيانات تجريبية</button><button class="btn danger" onclick="resetAll()">حذف كل البيانات</button></div></div>
+</div>
+</section>
+</div>
+
+<nav class="bottom-nav" id="bottomNav"></nav>
+<div class="modal" id="invoiceModal"><div class="sheet" id="invoiceSheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='ayad-shop-pro-v1';
+const views=[['home','الرئيسية'],['products','المنتجات'],['customers','العملاء'],['orders','الطلبات'],['reports','التقارير']];
+let db=load(); let currentView='home'; let piUser=null;
+function cleanText(v,max=160){return String(v??'').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,max)}
+function cleanNumber(v,min=0,max=100000000){const n=Number(v);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):min}
+function cleanInt(v,min=0,max=1000000){return Math.trunc(cleanNumber(v,min,max))}
+function safeId(v,used){const s=String(v??'');return /^[A-Za-z0-9_-]{6,64}$/.test(s)&&!used.has(s)?s:id()}
+function sanitizeDb(raw){
+ const src=raw&&typeof raw==='object'?raw:{};const productMap=new Map(),customerMap=new Map(),used=new Set();
+ const products=(Array.isArray(src.products)?src.products:[]).slice(0,5000).map(p=>{const nid=safeId(p?.id,used);used.add(nid);if(p&&typeof p==='object')productMap.set(String(p.id),nid);return{id:nid,name:cleanText(p?.name,120)||'منتج بدون اسم',price:cleanNumber(p?.price,0),cost:cleanNumber(p?.cost,0),stock:cleanInt(p?.stock,0),category:cleanText(p?.category,60),note:cleanText(p?.note,500)}});
+ const customers=(Array.isArray(src.customers)?src.customers:[]).slice(0,5000).map(c=>{const nid=safeId(c?.id,used);used.add(nid);if(c&&typeof c==='object')customerMap.set(String(c.id),nid);return{id:nid,name:cleanText(c?.name,120)||'عميل بدون اسم',phone:cleanText(c?.phone,30).replace(/[^\d+]/g,''),address:cleanText(c?.address,300),note:cleanText(c?.note,500)}});
+ const orders=(Array.isArray(src.orders)?src.orders:[]).slice(0,20000).map((o,i)=>{const oid=safeId(o?.id,used);used.add(oid);const qty=cleanInt(o?.qty,1,100000);const price=cleanNumber(o?.price,0);return{id:oid,number:cleanText(o?.number,30).replace(/[^\w-]/g,'')||String(1001+i),customerId:customerMap.get(String(o?.customerId))||'',productId:productMap.get(String(o?.productId))||'',productName:cleanText(o?.productName,120)||'منتج',price,cost:cleanNumber(o?.cost,0),qty,discount:Math.min(cleanNumber(o?.discount,0),price*qty),payment:['cash','pi','vodafone','transfer'].includes(o?.payment)?o.payment:'cash',status:['pending','done','cancelled'].includes(o?.status)?o.status:'pending',note:cleanText(o?.note,500),createdAt:Number.isFinite(Number(o?.createdAt))?Math.min(Date.now(),Math.max(0,Number(o.createdAt))):Date.now()}});
+ return{products,customers,orders};
+}
+function load(){try{return sanitizeDb(JSON.parse(localStorage.getItem(KEY)))}catch{return{products:[],customers:[],orders:[]}}}
+function save(){db=sanitizeDb(db);localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function money(n){return Number(n||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('show'),2600)}
+function showView(v){currentView=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.dataset.view===v));document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x.dataset.nav===v));window.scrollTo({top:0,behavior:'smooth'})}
+function buildNav(){const html=views.map(([v,n])=>`<button data-nav="${v}" onclick="showView('${v}')">${n}</button>`).join('');document.getElementById('tabs').innerHTML=html.replaceAll('<button','<button class="tab"');document.getElementById('bottomNav').innerHTML=html}
+function productById(pid){return db.products.find(p=>p.id===pid)}function customerById(cid){return db.customers.find(c=>c.id===cid)}
+function orderTotal(o){return Math.max(0,(o.price*o.qty)-(o.discount||0))}function orderProfit(o){return orderTotal(o)-((o.cost||0)*o.qty)}
+function statusBadge(s){return s==='done'?'<span class="badge ok">تم التسليم</span>':s==='cancelled'?'<span class="badge bad">ملغي</span>':'<span class="badge warn">معلق</span>'}
+function paymentName(p){return {cash:'كاش',pi:'Pi',vodafone:'فودافون كاش',transfer:'تحويل'}[p]||p}
+function sameDay(ts,d=new Date()){const x=new Date(ts);return x.getFullYear()===d.getFullYear()&&x.getMonth()===d.getMonth()&&x.getDate()===d.getDate()}
+
+function renderAll(){
+ const valid=db.orders.filter(o=>o.status!=='cancelled');const today=valid.filter(o=>sameDay(o.createdAt));
+ todaySales.textContent=money(today.reduce((s,o)=>s+orderTotal(o),0));todayProfit.textContent=money(today.reduce((s,o)=>s+orderProfit(o),0));todayOrders.textContent=today.length+' طلب اليوم';
+ lowStock.textContent=db.products.filter(p=>p.stock<=5).length;customerCount.textContent=db.customers.length;pendingOrders.textContent=db.orders.filter(o=>o.status==='pending').length+' طلب معلق';
+ recentOrders.innerHTML=db.orders.slice().reverse().slice(0,5).map(orderItem).join('')||empty('لسه مفيش طلبات');
+ const alerts=db.products.filter(p=>p.stock<=5).sort((a,b)=>a.stock-b.stock);
+ stockAlerts.innerHTML=alerts.map(p=>`<div class="item"><div class="item-main"><div class="item-title">${esc(p.name)}</div><div class="meta">المتبقي ${p.stock} قطعة</div></div><span class="badge ${p.stock===0?'bad':'warn'}">${p.stock===0?'نفد':'قرب يخلص'}</span></div>`).join('')||empty('المخزون تمام');
+ renderProducts();renderCustomers();renderOrders();renderReports();fillOrderSelects();updateOrderPreview();
+}
+function empty(t){return `<div class="empty">${t}</div>`}
+function renderProducts(){
+ const q=(productSearch.value||'').trim().toLowerCase();const rows=db.products.filter(p=>!q||(p.name+' '+p.category).toLowerCase().includes(q));
+ productList.innerHTML=rows.map(p=>`<div class="item"><div class="item-main"><div class="item-title">${esc(p.name)} <span class="badge ${p.stock===0?'bad':p.stock<=5?'warn':'ok'}">${p.stock} قطعة</span></div><div class="meta">${esc(p.category||'بدون تصنيف')} • بيع ${money(p.price)} • تكلفة ${money(p.cost)} • ربح القطعة ${money(p.price-p.cost)}${p.note?'<br>'+esc(p.note):''}</div></div><div class="actions"><button class="btn secondary small" onclick="editProduct('${p.id}')">تعديل</button><button class="btn danger small" onclick="deleteProduct('${p.id}')">حذف</button></div></div>`).join('')||empty('أضف أول منتج من النموذج');
+}
+function renderCustomers(){
+ const q=(customerSearch.value||'').trim().toLowerCase();const rows=db.customers.filter(c=>!q||(c.name+' '+c.phone).toLowerCase().includes(q));
+ customerList.innerHTML=rows.map(c=>{const orders=db.orders.filter(o=>o.customerId===c.id&&o.status!=='cancelled');const spent=orders.reduce((s,o)=>s+orderTotal(o),0);return `<div class="item"><div class="item-main"><div class="item-title">${esc(c.name)}</div><div class="meta">${esc(c.phone||'بدون رقم')} • ${orders.length} طلب • مشتريات ${money(spent)}${c.address?'<br>'+esc(c.address):''}</div></div><div class="actions">${c.phone?`<a class="btn greenb small" style="text-decoration:none" target="_blank" href="https://wa.me/${waNumber(c.phone)}">واتساب</a>`:''}<button class="btn secondary small" onclick="editCustomer('${c.id}')">تعديل</button><button class="btn danger small" onclick="deleteCustomer('${c.id}')">حذف</button></div></div>`}).join('')||empty('أضف أول عميل من النموذج');
+}
+function waNumber(phone){let n=String(phone).replace(/\D/g,'');if(n.startsWith('0'))n='20'+n.slice(1);return n}
+function orderItem(o){const c=customerById(o.customerId);return `<div class="item"><div class="item-main"><div class="item-title">#${esc(o.number)} • ${esc(o.productName)} × ${o.qty} ${statusBadge(o.status)}</div><div class="meta">${esc(c?.name||'عميل محذوف')} • ${paymentName(o.payment)} • ${new Date(o.createdAt).toLocaleString('ar-EG')}<br>الإجمالي <b class="gold">${money(orderTotal(o))}</b> • الربح ${money(orderProfit(o))}${o.note?'<br>'+esc(o.note):''}</div></div><div class="actions"><button class="btn secondary small" onclick="showInvoice('${o.id}')">فاتورة</button>${o.status==='pending'?`<button class="btn greenb small" onclick="setOrderStatus('${o.id}','done')">تم التسليم</button>`:''}${o.status!=='cancelled'?`<button class="btn danger small" onclick="setOrderStatus('${o.id}','cancelled')">إلغاء</button>`:''}</div></div>`}
+function renderOrders(){const q=(orderSearch.value||'').trim().toLowerCase();const rows=db.orders.slice().reverse().filter(o=>{const c=customerById(o.customerId);return !q||(o.number+' '+o.productName+' '+(c?.name||'')).toLowerCase().includes(q)});orderList.innerHTML=rows.map(orderItem).join('')||empty('لسه مفيش طلبات')}
+function renderReports(){
+ const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const total=db.orders.filter(o=>o.status!=='cancelled'&&sameDay(o.createdAt,d)).reduce((s,o)=>s+orderTotal(o),0);days.push({label:d.toLocaleDateString('ar-EG',{weekday:'short'}),total})}
+ const max=Math.max(1,...days.map(d=>d.total));salesChart.innerHTML=days.map(d=>`<div class="bar-wrap"><div class="bar-value">${d.total?money(d.total):''}</div><div class="bar" style="height:${Math.max(3,d.total/max*125)}px"></div><div class="bar-label">${d.label}</div></div>`).join('');
+ const map={};db.orders.filter(o=>o.status!=='cancelled').forEach(o=>{map[o.productName]=(map[o.productName]||0)+o.qty});const top=Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ topProducts.innerHTML=top.map(([n,q])=>`<div class="item"><div class="item-title">${esc(n)}</div><span class="badge info">${q} قطعة</span></div>`).join('')||empty('لا توجد مبيعات بعد');
+}
+function fillOrderSelects(){
+ const cv=oCustomer.value,pv=oProduct.value;
+ oCustomer.innerHTML=db.customers.length?db.customers.map(c=>`<option value="${c.id}">${esc(c.name)}${c.phone?' - '+esc(c.phone):''}</option>`).join(''):'<option value="">أضف عميلًا أولًا</option>';
+ oProduct.innerHTML=db.products.length?db.products.map(p=>`<option value="${p.id}" ${p.stock<=0?'disabled':''}>${esc(p.name)} - ${money(p.price)} - مخزون ${p.stock}</option>`).join(''):'<option value="">أضف منتجًا أولًا</option>';
+ if([...oCustomer.options].some(o=>o.value===cv))oCustomer.value=cv;if([...oProduct.options].some(o=>o.value===pv))oProduct.value=pv;
+}
+function updateOrderPreview(){const p=productById(oProduct.value);const qty=Math.max(1,Number(oQty.value||1));const discount=Math.max(0,Number(oDiscount.value||0));orderPreview.textContent=p?money(Math.max(0,p.price*qty-discount)):'0';orderStockHint.textContent=p?`المخزون الحالي ${p.stock}، وبعد الطلب ${p.stock-qty}`:'أضف منتجًا وعميلًا لبدء الطلبات';orderStockHint.style.color=p&&qty>p.stock?'#fca5a5':''}
+
+productForm.addEventListener('submit',e=>{e.preventDefault();const data={name:cleanText(pName.value,120),price:cleanNumber(pPrice.value,0),cost:cleanNumber(pCost.value,0),stock:cleanInt(pStock.value,0),category:cleanText(pCategory.value,60),note:cleanText(pNote.value,500)};if(!data.name||data.price<=0)return toast('اكتب اسم المنتج وسعر بيع أكبر من صفر');if(pId.value){Object.assign(productById(pId.value),data);toast('تم تعديل المنتج')}else{db.products.push({id:id(),...data});toast('تمت إضافة المنتج')}resetProductForm();save()});
+function editProduct(pid){const p=productById(pid);pId.value=p.id;pName.value=p.name;pPrice.value=p.price;pCost.value=p.cost;pStock.value=p.stock;pCategory.value=p.category;pNote.value=p.note;productFormTitle.textContent='تعديل منتج';cancelProductEdit.classList.remove('hidden');showView('products');window.scrollTo({top:0,behavior:'smooth'})}
+function resetProductForm(){productForm.reset();pId.value='';productFormTitle.textContent='إضافة منتج';cancelProductEdit.classList.add('hidden')}
+function deleteProduct(pid){if(!confirm('حذف المنتج نهائيًا؟'))return;db.products=db.products.filter(p=>p.id!==pid);save();toast('تم حذف المنتج')}
+
+customerForm.addEventListener('submit',e=>{e.preventDefault();const data={name:cleanText(cName.value,120),phone:cleanText(cPhone.value,30).replace(/[^\d+]/g,''),address:cleanText(cAddress.value,300),note:cleanText(cNote.value,500)};if(!data.name)return toast('اكتب اسم العميل');if(cId.value){Object.assign(customerById(cId.value),data);toast('تم تعديل العميل')}else{db.customers.push({id:id(),...data});toast('تمت إضافة العميل')}resetCustomerForm();save()});
+function editCustomer(cid){const c=customerById(cid);cId.value=c.id;cName.value=c.name;cPhone.value=c.phone;cAddress.value=c.address;cNote.value=c.note;customerFormTitle.textContent='تعديل عميل';cancelCustomerEdit.classList.remove('hidden');showView('customers');window.scrollTo({top:0,behavior:'smooth'})}
+function resetCustomerForm(){customerForm.reset();cId.value='';customerFormTitle.textContent='إضافة عميل';cancelCustomerEdit.classList.add('hidden')}
+function deleteCustomer(cid){if(!confirm('حذف العميل؟ الطلبات القديمة هتفضل موجودة.'))return;db.customers=db.customers.filter(c=>c.id!==cid);save();toast('تم حذف العميل')}
+
+orderForm.addEventListener('submit',e=>{e.preventDefault();const p=productById(oProduct.value),c=customerById(oCustomer.value);const qty=cleanInt(oQty.value,1,100000);if(!p||!c)return toast('أضف منتجًا وعميلًا أولًا');if(qty>p.stock)return toast('الكمية أكبر من المخزون المتاح');const discount=Math.min(cleanNumber(oDiscount.value,0),p.price*qty);const order={id:id(),number:String(1001+db.orders.length),customerId:c.id,productId:p.id,productName:p.name,price:p.price,cost:p.cost,qty,discount,payment:['cash','pi','vodafone','transfer'].includes(oPayment.value)?oPayment.value:'cash',status:['pending','done','cancelled'].includes(oStatus.value)?oStatus.value:'pending',note:cleanText(oNote.value,500),createdAt:Date.now()};if(order.status!=='cancelled')p.stock-=qty;db.orders.push(order);orderForm.reset();oQty.value=1;oDiscount.value=0;save();toast('تم إنشاء الطلب #'+order.number);showInvoice(order.id)});
+function setOrderStatus(oid,status){const o=db.orders.find(x=>x.id===oid);if(!o||o.status===status)return;const allowed={pending:['done','cancelled'],done:['cancelled'],cancelled:[]};if(!allowed[o.status]?.includes(status))return toast('تغيير الحالة ده غير مسموح');const p=productById(o.productId);if(status==='cancelled'&&p)p.stock+=o.qty;o.status=status;save();toast(status==='done'?'تم تسليم الطلب':'تم إلغاء الطلب وإرجاع المخزون')}
+function showInvoice(oid){const o=db.orders.find(x=>x.id===oid);if(!o)return;const c=customerById(o.customerId);const text=`فاتورة Ayad Shop Pro\nطلب #${o.number}\nالعميل: ${c?.name||''}\nالمنتج: ${o.productName} × ${o.qty}\nالإجمالي: ${money(orderTotal(o))}\nالدفع: ${paymentName(o.payment)}`;
+ invoiceSheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start"><div><h2>Ayad Shop Pro</h2><div>فاتورة طلب #${esc(o.number)}</div></div><div style="font-size:34px;font-weight:900;color:#d97706">π</div></div><hr><div class="invoice-line"><span>العميل</span><b>${esc(c?.name||'')}</b></div><div class="invoice-line"><span>الهاتف</span><b>${esc(c?.phone||'')}</b></div><div class="invoice-line"><span>${esc(o.productName)} × ${o.qty}</span><b>${money(o.price*o.qty)}</b></div><div class="invoice-line"><span>الخصم</span><b>${money(o.discount||0)}</b></div><div class="invoice-line" style="font-size:20px"><span>الإجمالي</span><b>${money(orderTotal(o))}</b></div><div class="invoice-line"><span>الدفع</span><b>${paymentName(o.payment)}</b></div><p>${esc(o.note||'')}</p><div class="actions no-print"><button class="btn" onclick="window.print()">طباعة / PDF</button>${c?.phone?`<a class="btn greenb" style="text-decoration:none" target="_blank" href="https://wa.me/${waNumber(c.phone)}?text=${encodeURIComponent(text)}">إرسال واتساب</a>`:''}${o.payment==='pi'?`<button class="btn secondary" onclick="payWithPi('${o.id}')">دفع Pi (بعد خادم التحقق)</button>`:''}<button class="btn secondary" onclick="closeInvoice()">إغلاق</button></div>`;
+ invoiceModal.classList.add('open')}
+function closeInvoice(){invoiceModal.classList.remove('open')}invoiceModal.addEventListener('click',e=>{if(e.target===invoiceModal)closeInvoice()});
+
+function exportData(){if(!confirm('النسخة فيها أسماء وأرقام وعناوين العملاء. احفظها في مكان آمن وما تبعتهاش لحد. نكمل؟'))return;const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ayad-shop-pro-backup.json';a.click();URL.revokeObjectURL(a.href);toast('تم تصدير النسخة الاحتياطية')}
+function importData(e){const f=e.target.files[0];if(!f)return;if(f.size>5*1024*1024)return toast('ملف النسخة أكبر من 5 ميجا');f.text().then(t=>{const data=JSON.parse(t);if(!data||typeof data!=='object'||!Array.isArray(data.products)||!Array.isArray(data.customers)||!Array.isArray(data.orders))throw 0;if(!confirm('الاستيراد هيستبدل البيانات الحالية بعد فحصها وتنظيفها. نكمل؟'))return;db=sanitizeDb(data);save();toast('تم استيراد البيانات بعد فحصها')}).catch(()=>toast('ملف النسخة غير صالح'))}
+function seedDemo(){if(db.products.length&&!confirm('إضافة بيانات تجريبية فوق بياناتك الحالية؟'))return;const p1={id:id(),name:'سماعة Anker R50i',price:649,cost:520,stock:12,category:'إلكترونيات',note:''};const p2={id:id(),name:'شنطة ضد السرقة',price:299,cost:223,stock:4,category:'إكسسوارات',note:''};const c={id:id(),name:'عميل تجريبي',phone:'01000000000',address:'الإسكندرية',note:''};db.products.push(p1,p2);db.customers.push(c);db.orders.push({id:id(),number:String(1001+db.orders.length),customerId:c.id,productId:p1.id,productName:p1.name,price:p1.price,cost:p1.cost,qty:1,discount:0,payment:'cash',status:'pending',note:'طلب تجريبي',createdAt:Date.now()});save();toast('تمت إضافة بيانات تجريبية')}
+function resetAll(){if(!confirm('حذف كل المنتجات والعملاء والطلبات؟'))return;db={products:[],customers:[],orders:[]};save();toast('تم حذف كل البيانات')}
+
+const PI_SESSION_KEY='ayad-pi-session-v1';let piAuthInFlight=false,piAuthAttempt=0,piLoginCooldownUntil=0;
+function setPiUi(){const logged=!!piUser;piState.textContent=logged?'متصل: '+piUser.username:'غير متصل';piLoginBtn.disabled=piAuthInFlight||logged;piLoginBtn.textContent=piAuthInFlight?'جاري الدخول...':logged?'تم دخول Pi':'دخول Pi للتجربة';piLogoutBtn.classList.toggle('hidden',!logged);piLoginHint.textContent=logged?'الجلسة المحلية تنتهي بعد 30 دقيقة. اسم المستخدم للعرض فقط لحد ما الخادم يتحقق من الدخول.':'الدخول بيبدأ بدوسة واحدة منك بس، ومفيش إعادة محاولة تلقائية.'}
+function restorePiSession(){try{const s=JSON.parse(sessionStorage.getItem(PI_SESSION_KEY));if(s&&typeof s.username==='string'&&Number(s.expiresAt)>Date.now()){piUser={username:cleanText(s.username,80)};setPiUi();return true}}catch{}sessionStorage.removeItem(PI_SESSION_KEY);piUser=null;setPiUi();return false}
+function logoutPi(){piAuthAttempt++;piAuthInFlight=false;piUser=null;sessionStorage.removeItem(PI_SESSION_KEY);setPiUi();toast('تم الخروج من جلسة Pi المحلية')}
+async function connectPi(){
+ if(piAuthInFlight)return false;
+ if(piUser&&restorePiSession())return true;
+ if(Date.now()<piLoginCooldownUntil){toast('استنى ثواني قبل محاولة دخول جديدة');return false}
+ if(!window.Pi){toast('افتح التطبيق من Pi Browser لدخول Pi');return false}
+ const attempt=++piAuthAttempt;piAuthInFlight=true;setPiUi();
+ try{
+  Pi.init({version:'2.0',sandbox:true});
+  const auth=await Promise.race([
+   Pi.authenticate(['username','payments'],onIncompletePayment),
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error('PI_AUTH_TIMEOUT')),30000))
+  ]);
+  if(attempt!==piAuthAttempt)return false;
+  const username=cleanText(auth?.user?.username,80);if(!username)throw new Error('PI_USERNAME_MISSING');
+  piUser={username};
+  sessionStorage.setItem(PI_SESSION_KEY,JSON.stringify({username,expiresAt:Date.now()+30*60*1000}));
+  toast('تم دخول Pi: '+username);return true;
+ }catch(e){
+  if(attempt===piAuthAttempt){piUser=null;sessionStorage.removeItem(PI_SESSION_KEY);piLoginCooldownUntil=Date.now()+10000;toast(e?.message==='PI_AUTH_TIMEOUT'?'الدخول أخد وقت طويل، المحاولة وقفت ومش هتتكرر لوحدها':'تعذر دخول Pi، راجع Pi Browser وحاول بدوسة جديدة')}
+  return false;
+ }finally{
+  if(attempt===piAuthAttempt){piAuthInFlight=false;setPiUi()}
+ }
+}
+function onIncompletePayment(payment){console.warn('Incomplete Pi payment',payment);toast('يوجد دفع Pi غير مكتمل يحتاج تحقق الخادم')}
+async function payWithPi(oid){const o=db.orders.find(x=>x.id===oid);if(!o)return;toast('دفع Pi الحقيقي مقفول لحد توصيل خادم تحقق آمن للمبلغ والطلب')}
+buildNav();renderAll();restorePiSession();showView('home');
+</script>
+</body>
+</html>
