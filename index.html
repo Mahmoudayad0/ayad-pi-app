@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://sdk.minepi.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://sdk.minepi.com https://api.minepi.com https://*.minepi.com https://*.pinet.com; frame-src 'self' https://*.minepi.com https://*.pinet.com; frame-ancestors 'self' https://*.minepi.com https://*.pinet.com; base-uri 'none'; form-action 'self'; object-src 'none'">
 <title>Ayad Shop Pro</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-<script>window.__piSandbox=location.hostname==='sandbox.minepi.com'||new URLSearchParams(location.search).get('pi_sandbox')==='1';if(window.Pi){Pi.init({version:'2.0',sandbox:window.__piSandbox});window.__piInitialized=true}</script>
+<script>window.__piSandbox=location.hostname==='sandbox.minepi.com'||new URLSearchParams(location.search).get('pi_sandbox')==='1'||document.referrer.includes('sandbox.minepi.com');if(window.Pi){Pi.init({version:'2.0',sandbox:window.__piSandbox});window.__piInitialized=true}</script>
 <style>
 :root{--bg:#0b1020;--panel:#151c33;--panel2:#1b2442;--text:#f8fafc;--muted:#a8b3cf;--gold:#f5b942;--gold2:#ffcf6b;--green:#22c55e;--red:#ef4444;--blue:#38bdf8;--line:#ffffff1c;--radius:20px}
 *{box-sizing:border-box}body{margin:0;overflow-x:hidden;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 100% -10%,#2a3766 0,transparent 55%),var(--bg);color:var(--text);min-height:100vh}
