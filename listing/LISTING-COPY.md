@@ -4,24 +4,24 @@
 Ayad Shop Pro
 
 ## Short description
-A global multilingual shop manager for products, customers, orders, invoices, inventory alerts, and sales reports, with secure Pi sign-in and payments.
+A global multilingual shop manager for products, customers, orders, invoices, inventory alerts, and sales reports, with secure Pi sign-in. Pi is the only currency and the only order payment method.
 
 ## Long description
 Ayad Shop Pro helps small shops run daily work from Pi Browser. Manage products and stock, save customers, create orders, preview totals, print or share invoices, watch low-stock alerts, and review sales reports.
 
-Built for Pi's global community, Ayad Shop Pro supports all 51 Pi Ecosystem languages with automatic right-to-left and left-to-right layouts, plus multiple display currencies with Pi by default.
+Built for Pi's global community, Ayad Shop Pro supports all 51 Pi Ecosystem languages with automatic right-to-left and left-to-right layouts, with Pi as the only currency.
 
-Security comes first: sign-in uses the official Pi SDK, the server verifies the Pi user before trusting the session, and payments are checked server-side for user, amount, memo, metadata, and direction before approval and completion. The app never asks for a wallet password, private key, or recovery phrase.
+Security comes first: sign-in uses the official Pi SDK, the server verifies the Pi user before trusting the session, and the server approval/completion checks (user, amount, memo, metadata, direction) are ready for when in-app payments are enabled. The app never asks for a wallet password, private key, or recovery phrase.
 
-Current shop records are stored locally on the user's device, with backup export and import. Real order payments remain locked until each order is bound to a server-created checkout intent.
+Current shop records are stored locally on the user's device, with backup export and import. In-app Pi payments will be enabled after the approved receiving wallet is connected; until then no payment button is shown.
 
 ## Keywords
 shop, store, inventory, orders, invoices, customers, sales, reports, small business, multilingual
 
 ## URLs
-- PiNet: https://ayadshoppro7848.pinet.com
-- Website: https://ayad-pi-app.vercel.app
-- Privacy policy after upload: https://ayad-pi-app.vercel.app/privacy.html
+- PiNet (Mainnet): https://ayadshoppro6857.pinet.com
+- Website (Mainnet): https://ayad-shop-pro-mainnet.vercel.app
+- Privacy policy: https://ayad-shop-pro-mainnet.vercel.app/privacy.html
 - GitHub: https://github.com/Mahmoudayad0/ayad-pi-app
 
 ## Assets
