@@ -9,7 +9,7 @@ A global multilingual shop manager for products, customers, orders, invoices, in
 ## Long description
 Ayad Shop Pro helps small shops run daily work from Pi Browser. Manage products and stock, save customers, create orders, preview totals, print or share invoices, watch low-stock alerts, and review sales reports.
 
-Built for Pi's global community, Ayad Shop Pro supports 17 languages with automatic right-to-left and left-to-right layouts, plus multiple display currencies with Pi by default.
+Built for Pi's global community, Ayad Shop Pro supports all 51 Pi Ecosystem languages with automatic right-to-left and left-to-right layouts, plus multiple display currencies with Pi by default.
 
 Security comes first: sign-in uses the official Pi SDK, the server verifies the Pi user before trusting the session, and payments are checked server-side for user, amount, memo, metadata, and direction before approval and completion. The app never asks for a wallet password, private key, or recovery phrase.
 

@@ -5,7 +5,7 @@ A global, multilingual shop-management app built for the Pi Network ecosystem.
 ## Features
 - Dashboard for sales, estimated profit, customers, pending orders, and low-stock alerts
 - Products, customers, orders, invoices, reports, backup export/import
-- 17 languages with automatic RTL/LTR layout
+- 51 languages with automatic RTL/LTR layout
 - Multiple display currencies, with Pi as the default
 - Local-first shop data stored in the browser
 
